@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Learning Lions — Turkana IT Hub</title>
+
+  <style>
+    :root {
+      --accent: #0b6b8f;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --radius: 14px;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    /* Background image */
+    html, body {
+      height: 100%;
+      margin: 0;
+      background-image: url('images/img1.jpg'); /* replace with your image */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #123;
+    }
+
+    /* Overlay for better text contrast */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -1;
+    }
+
+    .wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 800px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    .card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      background: var(--accent);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 5px 15px rgba(11, 107, 143, 0.3);
+    }
+
+    h1 {
+      margin: 0;
+      color: #033a4d;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 16px;
+      color: #043442;
+    }
+
+    .controls {
+      margin-top: 18px;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap"> 
+    <article class="card" id="card">
+      <header>
+        <img src="images/logo.png" alt="Learning Lions Logo" class="logo">
+
+        <div>
+          <h1>Learning Lions</h1>
+          <p><em>An IT hub empowering youth in Turkana, Kenya.</em></p>
+        </div>
+      </header>
+
+      <section>
+        <p>
+          Learning Lions is a digital skills training center located in Turkana, one of Kenya’s most remote regions. 
+          It was founded to empower young people by teaching them web design, programming, and digital entrepreneurship.
+        </p>
+        <p>
+          What began as a small community project has grown into a vibrant technology hub that connects local youth with global opportunities. 
+          Through hands-on learning, mentorship, and collaboration, Learning Lions transforms creativity into sustainable digital careers  
+          giving hope and purpose to the next generation of innovators in northern Kenya.
+        </p>
+        <p id="more" style="display:none;">
+          The hub provides access to computers, internet, and a community of mentors who believe in self-reliance and innovation. 
+          Graduates from Learning Lions have gone on to form their own businesses, work remotely for international clients, 
+          and inspire others in Turkana to dream beyond boundaries.
+        </p>
+
+        <div class="controls">
+          <button id="readMore">Read more</button>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    // Fade-in animation
+    window.addEventListener('load', () => {
+      document.getElementById('card').classList.add('show');
+    });
+
+    // "Read more" toggle
+    const btn = document.getElementById('readMore');
+    const more = document.getElementById('more');
+    let open = false;
+    btn.addEventListener('click', () => {
+      open = !open;
+      more.style.display = open ? 'block' : 'none';
+      btn.textContent = open ? 'Read less' : 'Read more';
+    });
+  </script>
+</body>
+</html>
